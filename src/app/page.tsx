@@ -1,65 +1,98 @@
-import Image from "next/image";
+import { Navbar } from "@/features/landing/components/navbar";
+import { HeroSection } from "@/features/landing/components/hero-section";
+import { HowItWorksSection } from "@/features/landing/components/how-it-works-section";
+import { FeaturePanelsSection } from "@/features/landing/components/feature-panels-section";
+import { WhyRaydgerSection } from "@/features/landing/components/why-raydger-section";
+import { StatsSection } from "@/features/landing/components/stats-section";
+import { ChangelogSection } from "@/features/landing/components/changelog-section";
+import { TestimonialsSection } from "@/features/landing/components/testimonials-section";
+import { CtaSection } from "@/features/landing/components/cta-section";
+import { Footer } from "@/features/landing/components/footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative overflow-hidden bg-background">
+      {/* Grid + glow background */}
+      <div className="absolute inset-x-0 top-0 h-[504px] z-0">
+        <GridBackground />
+        <div className="absolute inset-x-0 bottom-0 h-[422px] bg-gradient-to-t from-background to-transparent" />
+      </div>
+      <GreenGlow />
+
+      <div className="relative z-10">
+        <Navbar />
+        <HeroSection />
+        <HowItWorksSection />
+        <div className="w-full h-px bg-surface-border" />
+        <FeaturePanelsSection />
+        <div className="w-full h-px bg-surface-border" />
+        <WhyRaydgerSection />
+        <StatsSection />
+        <ChangelogSection />
+        <TestimonialsSection />
+        <CtaSection />
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
+function GridBackground() {
+  return (
+    <svg
+      className="absolute inset-0 w-full h-[502px]"
+      preserveAspectRatio="none"
+      viewBox="0 0 1440 503"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M0 418.338H1440M0 334.667H1440M0 251.005H1440M0 167.333H1440M0 83.6717H1440M1355.29 0V502M1270.59 0V502M1185.88 0V502M1101.18 0V502M1016.46 0V502M931.758 0V502M847.053 0V502M762.348 0V502M677.642 0V502M592.937 0V502M508.232 0V502M423.527 0V502M338.821 0V502M254.116 0V502M169.411 0V502M84.7053 0V502M0 0H1440V502H0V0Z"
+        stroke="#002905"
+        strokeMiterlimit="10"
+      />
+    </svg>
+  );
+}
+
+function GreenGlow() {
+  return (
+    <div className="absolute left-1/2 -translate-x-1/2 -top-[200px] w-[1440px] h-[804px] z-[1] pointer-events-none">
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 1440 804"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+      >
+        <g opacity="0.4" filter="url(#glow_hero)">
+          <circle cx="720" cy="42" r="242" fill="#00C617" />
+        </g>
+        <defs>
+          <filter
+            id="glow_hero"
+            x="-42"
+            y="-720"
+            width="1524"
+            height="1524"
+            filterUnits="userSpaceOnUse"
+            colorInterpolationFilters="sRGB"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <feFlood floodOpacity="0" result="BackgroundImageFix" />
+            <feBlend
+              mode="normal"
+              in="SourceGraphic"
+              in2="BackgroundImageFix"
+              result="shape"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <feGaussianBlur
+              stdDeviation="260"
+              result="effect1_foregroundBlur"
+            />
+          </filter>
+        </defs>
+      </svg>
     </div>
   );
 }
