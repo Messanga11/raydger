@@ -4,7 +4,7 @@ import { RaydgerLogo, HeartIcon } from "@/design-system/icons";
 
 export function Navbar() {
   return (
-    <header className="w-full px-5 md:px-[120px] pt-[50px]">
+    <header className="sticky top-0 z-50 w-full px-5 md:px-[120px] pt-[50px] pb-4">
       <nav className="mx-auto max-w-[1200px] h-[92px] bg-white/6 backdrop-blur-[10px] rounded-[90px] flex items-center justify-between px-5 md:px-8">
         <RaydgerLogo className="w-[166px] h-10 shrink-0" />
 

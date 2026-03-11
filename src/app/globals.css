@@ -117,3 +117,17 @@
     font-family: "DM Sans", sans-serif;
   }
 }
+
+/* ─── Animations ─── */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}

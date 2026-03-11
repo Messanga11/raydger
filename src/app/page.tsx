@@ -12,14 +12,14 @@ import { Footer } from "@/features/landing/components/footer";
 export default function HomePage() {
   return (
     <div className="relative overflow-hidden bg-background">
-      {/* Grid + glow background */}
-      <div className="absolute inset-x-0 top-0 h-[504px] z-0">
+      {/* Grid + glow background — sticky behind content */}
+      <div className="sticky top-0 inset-x-0 h-[504px] z-0">
         <GridBackground />
         <div className="absolute inset-x-0 bottom-0 h-[422px] bg-gradient-to-t from-background to-transparent" />
+        <GreenGlow />
       </div>
-      <GreenGlow />
 
-      <div className="relative z-10">
+      <div className="relative z-10 -mt-[504px]">
         <Navbar />
         <HeroSection />
         <HowItWorksSection />
@@ -57,7 +57,7 @@ function GridBackground() {
 
 function GreenGlow() {
   return (
-    <div className="absolute left-1/2 -translate-x-1/2 -top-[200px] w-[1440px] h-[804px] z-[1] pointer-events-none">
+    <div className="absolute left-1/2 -translate-x-1/2 -top-[400px] w-[1440px] h-[804px] z-[1] pointer-events-none">
       <svg
         width="100%"
         height="100%"

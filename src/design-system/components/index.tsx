@@ -166,48 +166,51 @@ export function FeatureCard({
   return (
     <div
       className={cn(
-        "relative flex-1 min-w-[285px] h-[420px] overflow-hidden rounded-[30px]",
-        highlighted ? "bg-surface" : "bg-surface",
+        "group relative flex-1 min-w-[285px] h-[420px] overflow-hidden rounded-[30px] transition-transform duration-300 ease-out hover:-translate-y-[5px]",
+        "bg-surface",
       )}
     >
-      {highlighted && (
-        <div className="absolute bottom-0 left-0 w-full h-[231px] pointer-events-none">
-          <svg
-            width="100%"
-            height="100%"
-            viewBox="0 0 285 231"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g filter="url(#glow)">
-              <circle cx="143" cy="250" r="100" fill="#00C617" />
-            </g>
-            <defs>
-              <filter
-                id="glow"
-                x="-107"
-                y="0"
-                width="500"
-                height="500"
-                filterUnits="userSpaceOnUse"
-                colorInterpolationFilters="sRGB"
-              >
-                <feFlood floodOpacity="0" result="BackgroundImageFix" />
-                <feBlend
-                  mode="normal"
-                  in="SourceGraphic"
-                  in2="BackgroundImageFix"
-                  result="shape"
-                />
-                <feGaussianBlur
-                  stdDeviation="75"
-                  result="effect1_foregroundBlur"
-                />
-              </filter>
-            </defs>
-          </svg>
-        </div>
-      )}
+      <div
+        className={cn(
+          "absolute bottom-0 left-0 w-full h-[231px] pointer-events-none transition-opacity duration-300",
+          highlighted ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+        )}
+      >
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 285 231"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g filter="url(#glow_fc)">
+            <circle cx="143" cy="250" r="100" fill="#00C617" />
+          </g>
+          <defs>
+            <filter
+              id="glow_fc"
+              x="-107"
+              y="0"
+              width="500"
+              height="500"
+              filterUnits="userSpaceOnUse"
+              colorInterpolationFilters="sRGB"
+            >
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feBlend
+                mode="normal"
+                in="SourceGraphic"
+                in2="BackgroundImageFix"
+                result="shape"
+              />
+              <feGaussianBlur
+                stdDeviation="75"
+                result="effect1_foregroundBlur"
+              />
+            </filter>
+          </defs>
+        </svg>
+      </div>
       <div
         className={cn(
           "w-[120px] h-[120px] rounded-[20px] flex items-center justify-center absolute left-[30px] top-[30px]",
@@ -240,7 +243,7 @@ interface WhyCardProps {
 
 export function WhyCard({ icon, title, description }: WhyCardProps) {
   return (
-    <div className="relative flex-1 min-h-[350px] overflow-hidden bg-background border border-[#323232] rounded-[30px]">
+    <div className="relative flex-1 min-h-[350px] overflow-hidden bg-background border border-[#323232] rounded-[30px] transition-transform duration-300 ease-out hover:-translate-y-[5px]">
       <div className="absolute left-10 top-10">{icon}</div>
       <div className="absolute left-10 top-[172px] max-w-[505px]">
         <h3 className="font-satoshi text-2xl font-bold leading-[34px] text-white mb-5">
@@ -290,8 +293,22 @@ export function TestimonialCard({
   role,
 }: TestimonialProps) {
   return (
-    <div className="w-full max-w-[345px] h-[260px] bg-surface backdrop-blur-[25px] rounded-[20px] p-5 flex flex-col justify-between">
-      <p className="font-satoshi text-lg font-normal leading-7 text-white">
+    <div className="relative w-full max-w-[345px] h-[260px] bg-surface backdrop-blur-[25px] rounded-[20px] p-5 flex flex-col justify-between overflow-hidden">
+      {/* Quotation mark background */}
+      <svg
+        width="80"
+        height="64"
+        viewBox="0 0 80 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute top-4 right-4 opacity-10 pointer-events-none"
+      >
+        <path
+          d="M0 40.32C0 50.56 5.44 58.24 16 64L20.16 56.32C14.4 53.44 10.88 48.96 10.88 43.52V40.32H32V8.32H0V40.32ZM48 40.32C48 50.56 53.44 58.24 64 64L68.16 56.32C62.4 53.44 58.88 48.96 58.88 43.52V40.32H80V8.32H48V40.32Z"
+          fill="#00C617"
+        />
+      </svg>
+      <p className="relative z-10 font-satoshi text-lg font-normal leading-7 text-white">
         {quote}
       </p>
       <div className="flex items-center gap-3">
