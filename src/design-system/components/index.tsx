@@ -154,28 +154,17 @@ interface FeatureCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
-  highlighted?: boolean;
 }
 
 export function FeatureCard({
   icon,
   title,
   description,
-  highlighted = false,
 }: FeatureCardProps) {
   return (
-    <div
-      className={cn(
-        "group relative flex-1 min-w-[285px] h-[420px] overflow-hidden rounded-[30px] transition-transform duration-300 ease-out hover:-translate-y-[5px]",
-        "bg-surface",
-      )}
-    >
-      <div
-        className={cn(
-          "absolute bottom-0 left-0 w-full h-[231px] pointer-events-none transition-opacity duration-300",
-          highlighted ? "opacity-100" : "opacity-0 group-hover:opacity-100",
-        )}
-      >
+    <div className="group relative flex-1 min-w-[285px] h-[420px] overflow-hidden bg-surface rounded-[30px] transition-transform duration-300 ease-out hover:-translate-y-[5px]">
+      {/* Glow — visible on hover */}
+      <div className="absolute bottom-0 left-0 w-full h-[231px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <svg
           width="100%"
           height="100%"
@@ -211,14 +200,8 @@ export function FeatureCard({
           </defs>
         </svg>
       </div>
-      <div
-        className={cn(
-          "w-[120px] h-[120px] rounded-[20px] flex items-center justify-center absolute left-[30px] top-[30px]",
-          highlighted
-            ? "bg-primary"
-            : "bg-surface border border-primary",
-        )}
-      >
+      {/* Icon container — border by default, solid green on hover */}
+      <div className="w-[120px] h-[120px] rounded-[20px] flex items-center justify-center absolute left-[30px] top-[30px] bg-surface border border-primary transition-colors duration-300 group-hover:bg-primary group-hover:border-primary">
         {icon}
       </div>
       <div className="absolute left-[30px] top-[170px] max-w-[225px]">
@@ -243,7 +226,44 @@ interface WhyCardProps {
 
 export function WhyCard({ icon, title, description }: WhyCardProps) {
   return (
-    <div className="relative flex-1 min-h-[350px] overflow-hidden bg-background border border-[#323232] rounded-[30px] transition-transform duration-300 ease-out hover:-translate-y-[5px]">
+    <div className="group relative flex-1 min-h-[350px] overflow-hidden bg-background border border-[#323232] rounded-[30px] transition-transform duration-300 ease-out hover:-translate-y-[5px]">
+      {/* Glow — visible on hover */}
+      <div className="absolute bottom-0 left-0 w-full h-[231px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <svg
+          width="100%"
+          height="100%"
+          viewBox="0 0 285 231"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <g filter="url(#glow_wc)">
+            <circle cx="143" cy="250" r="100" fill="#00C617" />
+          </g>
+          <defs>
+            <filter
+              id="glow_wc"
+              x="-107"
+              y="0"
+              width="500"
+              height="500"
+              filterUnits="userSpaceOnUse"
+              colorInterpolationFilters="sRGB"
+            >
+              <feFlood floodOpacity="0" result="BackgroundImageFix" />
+              <feBlend
+                mode="normal"
+                in="SourceGraphic"
+                in2="BackgroundImageFix"
+                result="shape"
+              />
+              <feGaussianBlur
+                stdDeviation="75"
+                result="effect1_foregroundBlur"
+              />
+            </filter>
+          </defs>
+        </svg>
+      </div>
       <div className="absolute left-10 top-10">{icon}</div>
       <div className="absolute left-10 top-[172px] max-w-[505px]">
         <h3 className="font-satoshi text-2xl font-bold leading-[34px] text-white mb-5">

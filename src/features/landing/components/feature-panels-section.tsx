@@ -40,7 +40,6 @@ export function FeaturePanelsSection() {
             description="Send selected artboards, groups, or entire documents to After Effects with intelligent format and structure mapping."
           />
           <FeatureCard
-            highlighted
             icon={<LayersIcon />}
             title="Layers"
             description="Manage, reorder, and restructure your Illustrator layers before transferring — ensuring a clean, predictable result on the AE side."
